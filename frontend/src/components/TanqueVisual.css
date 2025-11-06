@@ -1,0 +1,241 @@
+.tanque-container {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.tanque-container h2 {
+  text-align: center;
+  color: #667eea;
+  margin-bottom: 30px;
+}
+
+/* Válvula de entrada */
+.valvula-entrada {
+  position: relative;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tuberia-entrada {
+  width: 40px;
+  height: 50px;
+  background: #78909C;
+  margin: 0 auto;
+  border-radius: 5px 5px 0 0;
+  position: relative;
+}
+
+.valvula-icono {
+  font-size: 2rem;
+  margin: 5px 0;
+}
+
+.agua-flujo {
+  font-size: 1.5rem;
+  animation: fluir 1s infinite;
+}
+
+.agua-flujo.entrada {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes fluir {
+  0%, 100% { opacity: 0; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(10px); }
+}
+
+.valvula-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+.valvula-entrada.activa .valvula-label,
+.valvula-salida.activa .valvula-label {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+/* Tanque cilíndrico */
+.tanque-cilindro {
+  width: 200px;
+  height: 400px;
+  margin: 0 auto;
+  position: relative;
+  background: linear-gradient(to right, #E0E0E0 0%, #FAFAFA 50%, #E0E0E0 100%);
+  border: 3px solid #78909C;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Marcadores de nivel */
+.marcadores {
+  position: absolute;
+  right: -60px;
+  top: 0;
+  height: 100%;
+  width: 50px;
+}
+
+.marcador {
+  position: absolute;
+  font-size: 0.75rem;
+  color: #666;
+  white-space: nowrap;
+}
+
+/* Agua */
+.agua {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: height 0.5s ease, background 0.5s ease;
+  border-radius: 0 0 17px 17px;
+  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.olas {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: ondas 2s infinite;
+}
+
+@keyframes ondas {
+  0%, 100% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+}
+
+/* Resistencia */
+.resistencia {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  z-index: 10;
+}
+
+.elemento-resistencia {
+  width: 100%;
+  height: 8px;
+  background: #757575;
+  border-radius: 4px;
+  position: relative;
+}
+
+.resistencia.activa .elemento-resistencia {
+  background: #FF5722;
+  box-shadow: 0 0 20px #FF5722;
+  animation: brillar 1s infinite;
+}
+
+@keyframes brillar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.calor-onda {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  animation: calor 2s infinite;
+  color: #FF5722;
+}
+
+.calor-onda::before {
+  content: '▲';
+}
+
+@keyframes calor {
+  0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+.resistencia-label {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FF5722;
+  font-weight: bold;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Válvula de salida */
+.valvula-salida {
+  position: relative;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.tuberia-salida {
+  width: 40px;
+  height: 50px;
+  background: #78909C;
+  margin: 0 auto;
+  border-radius: 0 0 5px 5px;
+}
+
+.agua-flujo.salida {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fluir-salida 1s infinite;
+}
+
+@keyframes fluir-salida {
+  0%, 100% { opacity: 0; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(10px); }
+}
+
+/* Información del tanque */
+.info-tanque {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+.dato-tanque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1;
+}
+
+.dato-tanque .valor {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.dato-tanque .label {
+  font-size: 0.85rem;
+  color: #666;
+}
